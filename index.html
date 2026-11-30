@@ -660,14 +660,21 @@ table.cnt-t{min-width:480px}
 .pq-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .pq-gh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 6px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .pq-gh em{font-style:normal;letter-spacing:0;text-transform:none;font-family:var(--f-data)}
-.pq-row{display:grid;grid-template-columns:minmax(96px,150px) minmax(60px,1fr) 78px 44px;align-items:center;gap:10px;padding:9px 0}
-.pq-l{font-weight:600;font-size:14px;line-height:1.2}.pq-v{font-family:var(--f-data);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-.pq-p{font-family:var(--f-data);font-size:15px;text-align:right}
-.pq-bar{position:relative;height:10px}@media (max-width:480px){.pq-row{grid-template-columns:minmax(80px,1fr) minmax(50px,1fr) 64px 40px;gap:8px}}.pq-bar i{position:absolute;display:block;top:0;height:10px;border-radius:6px}
-.pq-trk{left:0;right:0;background:var(--line)}
-.pq-fill.hi,.pq-p.hi,.pq-gh .hi{background:#1f8a6b}.pq-fill.mid{background:#a9b1bd}.pq-fill.lo{background:#e07a55}
-.pq-p.hi,.pq-gh em.hi{background:none;color:#1f8a6b}.pq-p.lo,.pq-gh em.lo{color:#d9622b}.pq-p.mid,.pq-gh em.mid{color:var(--fg)}
-.pq-prev{width:10px;height:10px!important;margin-left:-5px;border-radius:50%!important;border:2px solid var(--fg);background:var(--panel);box-sizing:border-box}
+.pq-row{display:grid;grid-template-columns:minmax(100px,150px) minmax(80px,1fr) 76px;align-items:center;gap:12px;padding:6px 0}
+.pq-l{font-weight:600;font-size:14px;line-height:1.2;text-align:right}.pq-v{font-family:var(--f-data);font-size:13px;color:var(--fg);text-align:right;white-space:nowrap}
+.pq-bar{position:relative;height:30px;margin-right:16px}
+.pq-bar i{position:absolute;display:block}
+.pq-trk{left:0;right:-16px;top:12px;height:6px;border-radius:3px;background:var(--line)}
+.pq-fill{left:0;top:4px;height:22px;border-radius:4px 0 0 4px}
+.pq-dot{top:0;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:2px solid var(--panel);color:#fff;font:700 13px/26px var(--f-data);text-align:center;font-style:normal;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.pq-prev{top:2px;width:3px;height:26px;margin-left:-1.5px;border-radius:2px;background:var(--fg);opacity:.45}
+.pq-go{cursor:pointer;border-radius:6px}.pq-go:hover,.pq-go:focus-visible{background:var(--panel-2);outline:none}
+.lbs-pc{display:inline-block;min-width:30px;height:30px;line-height:30px;border-radius:50%;color:#fff;font:700 13px/30px var(--f-data);text-align:center}
+.pq-scale{display:grid;grid-template-columns:minmax(100px,150px) minmax(80px,1fr) 76px;gap:12px;margin:8px 0 2px;font:700 11px var(--f-data);letter-spacing:.06em}
+.pq-scale div{display:flex;justify-content:space-between;margin-right:16px}
+.pq-scale .lo{color:#d9622b}.pq-scale .av{color:var(--muted)}.pq-scale .hi{color:#1f8a6b}
+.pq-gh em.hi{color:#1f8a6b}.pq-gh em.lo{color:#d9622b}.pq-gh em.mid{color:var(--fg)}
+@media (max-width:480px){.pq-row,.pq-scale{grid-template-columns:86px minmax(60px,1fr) 58px;gap:8px}.pq-l{font-size:12px}.pq-v{font-size:11px}.pq-dot{width:26px;height:26px;margin-left:-13px;font-size:11px;line-height:22px}.pq-bar{height:26px}.pq-fill{top:3px;height:20px}.pq-trk{top:10px}}
 .pq-foot{margin:10px 0 0}
 .pc-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:flex-start}.pc-top .fine{margin:4px 0 0}
 .pc-key{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:0;font-size:12px;color:var(--muted)}.pc-key li{display:flex;align-items:center;gap:6px}
@@ -1615,12 +1622,13 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   <section id="leaders" class="page">
     <div class="sec-head"><h2>Leaderboards</h2><p>2026 season · every MLB pitcher · select a pitcher to open his report card</p></div>
     <div class="lbs-bar">
+      <label class="lbs-f"><span class="meta">Stat</span><select id="lbs-stat"><option value="std" selected>Season stats</option></select></label>
       <div class="seg" id="lbs-role" role="group" aria-label="Role"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="SP" aria-pressed="false">Starters</button><button type="button" data-v="RP" aria-pressed="false">Relievers</button></div>
       <label class="lbs-f"><span class="meta">Minimum</span><select id="lbs-min"><option value="162" selected>Qualified (162 IP)</option><option value="100">100 IP</option><option value="50">50 IP</option><option value="20">20 IP</option><option value="0">Any</option></select></label>
       <label class="lbs-f lbs-q"><span class="meta">Find a pitcher</span><input id="lbs-q" type="search" placeholder="Name or team" autocomplete="off"></label>
       <button type="button" class="share-btn" id="lbs-csv">Export CSV</button>
     </div>
-    <p class="fine" id="lbs-count"></p>
+    <p class="fine" id="lbs-count"></p><p class="fine" id="lbs-note" hidden></p>
     <div class="panel lb-panel">
       <div class="rc-wrap">
         <table class="rc lbs">
@@ -2088,6 +2096,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     if(k==="fbv")return v.toFixed(1)+" mph";if(k==="era"||k==="fip")return v.toFixed(2);if(k==="k"||k==="bb")return v.toFixed(1)+"%";if(k==="ext")return v.toFixed(1)+" ft";if(k==="zone"||k==="chase"||k==="izw"||k==="swstr"||k==="gb"||k==="fb"||k==="pull")return v.toFixed(1)+"%";
     if(k==="rv")return (v>=0?"+":"−")+Math.abs(v).toFixed(2);if(k==="xw")return v.toFixed(3).replace(/^0/,"");
     if(k==="best")return (NAMES[m.bestk]||m.bestk||"")+" · "+Math.round(v);return String(Math.round(v))}
+  function pqc(p,a){var L=[224,122,85],M=[169,177,189],H=[31,138,107],t=p/100,c=t<.5?L.map(function(v,i){return Math.round(v+(M[i]-v)*t*2)}):M.map(function(v,i){return Math.round(v+(H[i]-v)*(t-.5)*2)});return "rgba("+c.join(",")+","+a+")"}
   function pcol(p){return p==null?"mid":p>=70?"hi":p<=30?"lo":"mid"}
   function pord(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
   function fetchPrev(y,cb){if(SEA[y]){cb();return}fetch(SBASE+y+".json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){SEA[y]=j;cb()}).catch(function(){})}
@@ -2100,7 +2109,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     var html=PM.map(function(g){var ps=[],cg={t:g[0],rows:[]};CARD.push(cg);
       var rows=g[1].map(function(x){var k=x[0],p=prank(T,k,m[k],x[2]),p0=pm?prank(PT,k,pm[k],x[2]):null;if(p!=null){ps.push(p);all.push([x[1],p])}
         var c=pcol(p),dl=p!=null&&p0!=null?p-p0:null;cg.rows.push([x[1],pfmt(k,m[k],m),p,p0,dl]);
-        return '<div class="pq-row"><span class="pq-l">'+x[1]+'</span><div class="pq-bar" '+(p==null?'aria-hidden="true"':'role="img" aria-label="'+x[1]+': '+pord(p)+' percentile'+(p0!=null?', '+pord(p0)+' in '+py:'')+'"')+'><i class="pq-trk"></i>'+(p!=null?'<i class="pq-fill '+c+'" style="width:'+p+'%"></i>':'')+(p0!=null?'<i class="pq-prev" style="left:'+p0+'%"></i>':'')+'</div><span class="pq-v">'+esc(pfmt(k,m[k],m))+'</span><b class="pq-p '+c+'">'+(p==null?"–":pord(p))+'</b></div>'}).join("");
+        return '<div class="pq-row'+(YR===2026&&p!=null?' pq-go" data-k="'+k+'" tabindex="0" title="See the '+x[1]+' leaderboard':'')+'"><span class="pq-l">'+x[1]+'</span><div class="pq-bar" '+(p==null?'aria-hidden="true"':'role="img" aria-label="'+x[1]+': '+pord(p)+' percentile'+(p0!=null?', '+pord(p0)+' in '+py:'')+'"')+'><i class="pq-trk" style="left:'+(p||0)+'%"></i>'+(p!=null?'<i class="pq-fill" style="width:'+p+'%;background:'+pqc(p,.5)+'"></i>':'')+(p0!=null?'<i class="pq-prev" style="left:'+p0+'%" title="'+py+': '+pord(p0)+'"></i>':'')+(p!=null?'<i class="pq-dot" style="left:'+p+'%;background:'+pqc(p,1)+'">'+p+'</i>':'')+'</div><span class="pq-v">'+esc(pfmt(k,m[k],m))+'</span></div>'}).join("");
       var avg=ps.length?Math.round(ps.reduce(function(a,b){return a+b},0)/ps.length):null;gs.push([g[0],avg]);cg.avg=avg;
       return '<div class="pq-g"><div class="pq-gh"><span>'+g[0]+'</span>'+(avg!=null?'<em class="'+pcol(avg)+'">'+pord(avg)+' avg</em>':'')+'</div>'+rows+'</div>'}).join("");
     var ok=gs.filter(function(g){return g[1]!=null}).sort(function(a,b){return b[1]-a[1]}),read="";
@@ -2110,10 +2119,11 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
       if(pm&&SEA[py].P[id].p<800)read+=" His "+py+" came in a "+SEA[py].P[id].p+"-pitch sample, so big arrows partly reflect that small sample."}
     window.kbPctCard={id:id,yr:YR,g:CARD,n:T.n,read:read};
     el.innerHTML='<div class="pq-top"><h3>Percentiles</h3><span class="meta">'+YR+'</span></div>'+
-      '<div class="pq-list">'+html+'</div>'+(read?'<p class="pc-read">'+read+'</p>':'')+
-      '<p class="fine pq-foot">Far right and green is best, red is worst. Ranked among '+T.n+' pitchers with '+PMIN+'+ pitches'+(d.p<PMIN?' (he is under the cutoff, so read with care)':'')+'.'+(pm?' Hollow dot is where he was in '+py+'.':'')+'</p>';
+      '<div class="pq-scale" aria-hidden="true"><span></span><div><span class="lo">POOR</span><span class="av">AVERAGE</span><span class="hi">GREAT</span></div><span></span></div><div class="pq-list">'+html+'</div>'+(read?'<p class="pc-read">'+read+'</p>':'')+
+      '<p class="fine pq-foot">Green is great, orange is poor, gray is average. The number in the circle is his percentile. Tap any bar to see the full leaderboard for that stat. Ranked among '+T.n+' pitchers with '+PMIN+'+ pitches'+(d.p<PMIN?' (he is under the cutoff, so read with care)':'')+'.'+(pm?' The thin dark line is where he was in '+py+'.':'')+'</p>';
     el.hidden=false;
   }
+  (function(){var pe=document.getElementById("rc-pct");function og(e){var r=e.target.closest(".pq-go");if(r&&window.kbOpenMetric)window.kbOpenMetric(r.dataset.k)}pe.addEventListener("click",og);pe.addEventListener("keydown",function(e){if(e.key==="Enter")og(e)})})();
   var input=document.getElementById("ps-input"), list=document.getElementById("ps-list"), matches=[], active=-1;
   function renderList(){
     if(!matches.length){list.hidden=true;return}
@@ -2151,6 +2161,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   document.getElementById("rc-years").addEventListener("click",function(e){var b=e.target.closest("button[data-y]");if(b&&!b.disabled&&CUR)show(CUR,false,+b.dataset.y)});
   document.querySelectorAll(".rc-view button").forEach(function(b){b.addEventListener("click",function(){VIEW=b.dataset.v;document.querySelectorAll(".rc-view button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(CUR)show(CUR,false,YR)})});
   window.kbShowPitcher=show;
+  window.kbPctAPI={PM:PM,table:function(){return ptable(2026,P26)},prank:prank,pfmt:pfmt,pqc:pqc,pord:pord,min:PMIN};
   window.kbData={P:P,BIO:BIO,ARM:ARM,SUM:SUM,NAMES:NAMES,cur:function(){return CUR},yr:function(){return YR}};
   document.getElementById("rc-share").addEventListener("click",function(){if(CUR)copyLink(this,(YR===2026&&window.kbPageUrl&&window.kbPageUrl(CUR))||BASE+"#p"+CUR+(YR!==2026?"-"+YR:""))});
   var h0=location.hash||"", h=h0.slice(1);
@@ -2173,7 +2184,23 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   function gc(a){return a==null?"mu":a>=60?"g-hi":a>=55?"g-up":a<=40?"g-lo":a<=45?"g-dn":""}
   function list(){var q=fold(Q);return D.rows.filter(function(r){return (ROLE==="all"||v(r,"r")===ROLE)&&v(r,"ip")>=MIN&&(!q||fold(v(r,"n")).indexOf(q)>-1||fold(v(r,"tm"))===q)})
     .sort(function(a,b){var x=v(a,SK),y=v(b,SK);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return SK==="n"||SK==="tm"?SD*String(x).localeCompare(String(y)):SD*(x-y)})}
+  var MODE="std",API=window.kbPctAPI,MINL=document.getElementById("lbs-min").closest("label");
+  (function(){var sel=document.getElementById("lbs-stat");if(!API)return;API.PM.forEach(function(g){var og=document.createElement("optgroup");og.label=g[0];g[1].forEach(function(m){var o=document.createElement("option");o.value=m[0];o.textContent=m[1];og.appendChild(o)});sel.appendChild(og)})})();
+  var SROW={};D.rows.forEach(function(r){SROW[v(r,"id")]=r});
+  function mmeta(k){var out=null;API.PM.forEach(function(g){g[1].forEach(function(m){if(m[0]===k)out=m})});return out}
+  function mlist(){var T=API.table(),m=mmeta(MODE),q=fold(Q),PD=(window.kbData||{}).P||{};
+    return Object.keys(T.t).map(function(id){var val=T.t[id][MODE],sr=SROW[id],d=PD[id]||{};return {id:id,n:d.n||(sr&&v(sr,"n"))||"",tm:sr?v(sr,"tm"):"",r:(d.g&&d.g.r)||(sr&&v(sr,"r"))||"",val:val,m:T.t[id],p:API.prank(T,MODE,val,m[2])}})
+      .filter(function(x){return x.val!=null&&(ROLE==="all"||x.r===ROLE)&&(!q||fold(x.n).indexOf(q)>-1||fold(x.tm)===q)})
+      .sort(function(a,b){return b.p-a.p||(m[2]?a.val-b.val:b.val-a.val)})}
+  function drawMetric(){var m=mmeta(MODE),L=mlist(),T=API.table();MINL.style.display="none";
+    document.getElementById("lbs-head").innerHTML='<th scope="col">#</th><th scope="col">Pitcher</th><th scope="col">Team</th><th scope="col" class="r">'+esc(m[1])+'</th><th scope="col" class="r">Percentile</th>';
+    document.getElementById("lbs-body").innerHTML=L.slice(0,SHOW).map(function(x,i){return '<tr tabindex="0" data-id="'+x.id+'"><td class="rk">'+(i+1)+'</td><td><span class="pl">'+esc(x.n)+'</span><small class="mu"> '+(x.r==="SP"?"SP":"RP")+'</small></td><td>'+esc(x.tm)+'</td><td class="r num">'+esc(API.pfmt(MODE,x.val,x.m))+'</td><td class="r"><span class="lbs-pc" style="background:'+API.pqc(x.p,1)+'">'+x.p+'</span></td></tr>'}).join("")||'<tr><td colspan="5" class="mu">No pitchers match.</td></tr>';
+    document.getElementById("lbs-count").textContent=L.length+" pitcher"+(L.length===1?"":"s")+" with "+API.min+"+ pitches";
+    var nt=document.getElementById("lbs-note");nt.hidden=false;nt.textContent="Graded on a curve: each pitcher's percentile is where he ranks against all "+T.n+" pitchers with "+API.min+"+ pitches. 50 is average, 90 means he beats 90% of them."+(m[2]?" Lower "+m[1]+" is better here, so the lowest numbers rank highest.":"");
+    var mo=document.getElementById("lbs-more");if(L.length>SHOW){mo.hidden=false;mo.textContent="Show all "+L.length}else if(SHOW>50&&L.length>50){mo.hidden=false;mo.textContent="Show fewer"}else{mo.hidden=true}}
   function draw(){
+    if(MODE!=="std"&&API){drawMetric();return}
+    MINL.style.display="";document.getElementById("lbs-note").hidden=true;
     var L=list();
     document.getElementById("lbs-head").innerHTML=COLS.map(function(c){return c[0]==="rk"?'<th scope="col">#</th>':'<th scope="col" data-k="'+c[0]+'" aria-sort="'+(SK===c[0]?(SD>0?"ascending":"descending"):"none")+'"'+(c[0]!=="n"&&c[0]!=="tm"?' class="r"':'')+'><button type="button" class="sl-sort">'+c[1]+'<i></i></button></th>'}).join("");
     document.getElementById("lbs-body").innerHTML=L.slice(0,SHOW).map(function(r,i){var id=v(r,"id");
@@ -2182,7 +2209,9 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     document.getElementById("lbs-count").textContent=L.length+" pitcher"+(L.length===1?"":"s")+(MIN?" with "+MIN+"+ innings":"");
     var m=document.getElementById("lbs-more");if(L.length>SHOW){m.hidden=false;m.textContent="Show all "+L.length}else if(SHOW>50&&L.length>50){m.hidden=false;m.textContent="Show fewer"}else{m.hidden=true}
   }
-  document.getElementById("lbs-head").addEventListener("click",function(e){var th=e.target.closest("th[data-k]");if(!th)return;var k=th.dataset.k,c=COLS.filter(function(x){return x[0]===k})[0];if(SK===k)SD=-SD;else{SK=k;SD=c[2]}draw()});
+  document.getElementById("lbs-stat").addEventListener("change",function(){MODE=this.value;SHOW=50;draw()});
+  window.kbOpenMetric=function(k){var sel=document.getElementById("lbs-stat");MODE=k;sel.value=k;SHOW=50;Q="";document.getElementById("lbs-q").value="";draw();location.hash="leaders";window.scrollTo(0,0)};
+  document.getElementById("lbs-head").addEventListener("click",function(e){if(MODE!=="std")return;var th=e.target.closest("th[data-k]");if(!th)return;var k=th.dataset.k,c=COLS.filter(function(x){return x[0]===k})[0];if(SK===k)SD=-SD;else{SK=k;SD=c[2]}draw()});
   document.querySelectorAll("#lbs-role button").forEach(function(b){b.addEventListener("click",function(){ROLE=b.dataset.v;document.querySelectorAll("#lbs-role button").forEach(function(o){o.setAttribute("aria-pressed",o===b)});
     var mn=document.getElementById("lbs-min");if(ROLE==="RP"&&MIN>50){MIN=50;mn.value="50"}else if(ROLE!=="RP"&&MIN===50&&mn.dataset.auto){MIN=162;mn.value="162"}mn.dataset.auto=ROLE==="RP"?"1":"";SHOW=50;draw()})});
   document.getElementById("lbs-min").addEventListener("change",function(){MIN=+this.value;this.dataset.auto="";SHOW=50;draw()});
@@ -2190,7 +2219,8 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   document.getElementById("lbs-more").addEventListener("click",function(){SHOW=SHOW>50?50:99999;draw()});
   function open(e){var t=e.target.closest("tr[data-id]");if(t&&window.kbShowPitcher)window.kbShowPitcher(t.dataset.id)}
   var body=document.getElementById("lbs-body");body.addEventListener("click",open);body.addEventListener("keydown",function(e){if(e.key==="Enter")open(e)});
-  document.getElementById("lbs-csv").addEventListener("click",function(){var L=list(),head=["Name","Team","Role","G","GS","IP","ERA","FIP","K%","BB%","K-BB%","WHIP","ERA+","SV","HLD","Arsenal grade","MLBAM id"];
+  document.getElementById("lbs-csv").addEventListener("click",function(){if(MODE!=="std"){var mm=mmeta(MODE),ML=mlist(),ln=[["Rank","Name","Team","Role",'"'+mm[1]+'"',"Percentile","MLBAM id"].join(",")].concat(ML.map(function(x,i){return [i+1,'"'+x.n.replace(/"/g,'""')+'"',x.tm,x.r,x.val,x.p,x.id].join(",")}));var bl=new Blob([ln.join("\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="kafkaesque-"+MODE+"-leaderboard-2026.csv";document.body.appendChild(a);a.click();a.remove();return}
+    var L=list(),head=["Name","Team","Role","G","GS","IP","ERA","FIP","K%","BB%","K-BB%","WHIP","ERA+","SV","HLD","Arsenal grade","MLBAM id"];
     var lines=[head.join(",")].concat(L.map(function(r){return ['"'+v(r,"n").replace(/"/g,'""')+'"',v(r,"tm"),v(r,"r"),v(r,"g"),v(r,"gs"),ipF(v(r,"ip")),v(r,"era"),v(r,"fip"),v(r,"k"),v(r,"bb"),v(r,"kbb"),v(r,"whip"),v(r,"erap"),v(r,"sv"),v(r,"hld"),v(r,"a")==null?"":v(r,"a"),v(r,"id")].join(",")}));
     var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lines.join("\n")],{type:"text/csv"}));a.download="kafkaesque_leaderboard_2026.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)});
   window.kbShowBoard=function(){};
