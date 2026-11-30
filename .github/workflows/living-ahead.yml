@@ -1,0 +1,42 @@
+name: Living Ahead data
+
+# Pulls every pitch of the 2025 and 2026 seasons from Baseball Savant and saves
+# count-by-count totals to living_ahead.json. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Seasons to pull, separated by spaces"
+        default: "2025 2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: living-ahead
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install pandas
+        run: pip install pandas
+
+      - name: Pull pitches and count
+        run: python3 build/living_ahead.py ${{ github.event.inputs.seasons }}
+
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add living_ahead.json
+          if git diff --staged --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update Living Ahead data"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          fi
