@@ -2051,12 +2051,9 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     var sm=SUM[id]||{};
     document.getElementById("rc-sum").textContent=sm.s||"";
     document.getElementById("rc-nasty").textContent=sm.n||"Not enough pitches on any one offering to say yet.";
-    var bio=document.getElementById("rc-bio"), B=BIO[id];
+    renderBio(id,d);
     var A=ARM[id], armTxt="";
     if(A&&A[1]!=null){armTxt=A[1].toFixed(1)+"\u00b0 \u00b7 "+A[3]+(A[2]!=null?" ("+(A[2]>=0?"+":"\u2212")+Math.abs(A[2]).toFixed(1)+"\u00b0 vs 2025)":"")}
-    var bl=YR!==2026?[["Team in "+YR,d.tm],["Height",B&&B.ht],["Weight",B&&B.wt?B.wt+" lb":""],["College",B&&B.col]]:(B?[["Team",B.tm],["Height",B.ht],["Weight",B.wt?B.wt+" lb":""],["College",B.col],["How acquired",B.acq]]:[]);
-    bl=bl.filter(function(x){return x[1]});
-    if(bl.length){bio.innerHTML=bl.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("");bio.hidden=false}else{bio.hidden=true}
     var ph=document.getElementById("rc-photo");ph.style.visibility="";ph.onerror=function(){ph.style.visibility="hidden"};ph.src=HS(id);ph.alt=d.n;
     drawArm(id,d);
     drawMove(d);
@@ -2162,6 +2159,12 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   document.querySelectorAll(".rc-view button").forEach(function(b){b.addEventListener("click",function(){VIEW=b.dataset.v;document.querySelectorAll(".rc-view button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});if(CUR)show(CUR,false,YR)})});
   window.kbShowPitcher=show;
   window.kbPctAPI={PM:PM,table:function(){return ptable(2026,P26)},prank:prank,pfmt:pfmt,pqc:pqc,pord:pord,min:PMIN};
+  function renderBio(id,d){var bio=document.getElementById("rc-bio"),B=BIO[id],nw=window.kbTeamNow&&window.kbTeamNow(id),tmRows;
+    if(B&&nw&&nw.t!==B.tm){tmRows=[["Team now",nw.t+(nw.s==="reported"?" (reported, not yet official)":nw.s==="fa"?"":" (since "+nw.d+")")],["2026 team",B.tm]]}else{tmRows=[["Team",B&&B.tm]]}
+    var bl=YR!==2026?[["Team in "+YR,d.tm],["Height",B&&B.ht],["Weight",B&&B.wt?B.wt+" lb":""],["College",B&&B.col]]:(B?tmRows.concat([["Height",B.ht],["Weight",B.wt?B.wt+" lb":""],["College",B.col],["How acquired",nw&&nw.t!==B.tm?"":B.acq]]):[]);
+    bl=bl.filter(function(x){return x[1]});
+    if(bl.length){bio.innerHTML=bl.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join("");bio.hidden=false}else{bio.hidden=true}}
+  window.kbRefreshTeam=function(){if(CUR&&P[CUR]&&YR===2026)renderBio(CUR,P[CUR])};
   window.kbData={P:P,BIO:BIO,ARM:ARM,SUM:SUM,NAMES:NAMES,cur:function(){return CUR},yr:function(){return YR}};
   document.getElementById("rc-share").addEventListener("click",function(){if(CUR)copyLink(this,(YR===2026&&window.kbPageUrl&&window.kbPageUrl(CUR))||BASE+"#p"+CUR+(YR!==2026?"-"+YR:""))});
   var h0=location.hash||"", h=h0.slice(1);
@@ -2643,7 +2646,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     if(!quiet){try{history.replaceState(null,"","#lab-"+id)}catch(e){}}
   }
   window.kbShowLab=function(id){show(id,true)};
-  window.kbLabCardData=function(){if(!CURL)return null;var d=P[CURL],B=(K.BIO||{})[CURL]||{};return {id:CURL,d:d,m:MIX[CURL],fix:LAB[CURL],N:NAMES,tm:B.tm||d.tm||""}};
+  window.kbLabCardData=function(){if(!CURL)return null;var d=P[CURL],B=(K.BIO||{})[CURL]||{};return {id:CURL,d:d,m:MIX[CURL],fix:LAB[CURL],N:NAMES,tm:(function(){var nw=window.kbTeamNow&&window.kbTeamNow(CURL),t=B.tm||d.tm||"";return nw&&nw.t!==t?nw.t+(nw.s==="reported"?" (reported)":"")+" · 2026 with "+t:t})()}};
   // search
   var index=Object.keys(P).map(function(id){return {id:id,n:P[id].n,k:fold(P[id].n)}}).sort(function(a,b){return a.n.localeCompare(b.n)});
   var input=document.getElementById("lab-input"), sug=document.getElementById("lab-sug"), matches=[], active=-1;
@@ -2866,7 +2869,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     x.restore();
     var tx=px+ps+28;
     x.fillStyle="#ffffff";x.font='italic 700 56px '+DISP;x.fillText(d.n.toUpperCase(),tx,96);
-    x.fillStyle="#c9d2de";x.font='400 18px '+BODY;x.fillText(((cyr!==2026?d.tm:B.tm)||"")+" · "+cyr+" season · "+d.p.toLocaleString()+" pitches",tx,128);
+    x.fillStyle="#c9d2de";x.font='400 18px '+BODY;var NW=cyr===2026&&window.kbTeamNow&&window.kbTeamNow(id);x.fillText((cyr!==2026?(d.tm||"")+" · "+cyr+" season":NW&&NW.t!==B.tm?NW.t+(NW.s==="reported"?" (reported)":"")+" · 2026 season with "+(B.tm||""):(B.tm||"")+" · "+cyr+" season")+" · "+d.p.toLocaleString()+" pitches",tx,128);
     var chips=[d.h==="L"?"LHP":"RHP",d.g&&d.g.r==="SP"?"Starter":d.g&&d.g.r==="RP"?"Reliever":"",A&&A[1]!=null?A[1].toFixed(1)+"° arm angle":"",A&&A[3]?A[3]:""].filter(Boolean), cx0=tx;
     x.font='600 14px '+BODY;
     chips.forEach(function(c){var w=x.measureText(c).width+22;x.fillStyle="#26323f";rr(x,cx0,146,w,28,14);x.fill();x.fillStyle="#e6ebf2";x.fillText(c,cx0+11,165);cx0+=w+8});
@@ -3525,4 +3528,18 @@ window.addEventListener("hashchange",function(){if(window.goatcounter&&window.go
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#rc-x,#rc-li,#lab-x,#rc-dl,#lab-dl,#rc-share");if(b&&window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"click-"+b.id,title:b.textContent,event:true})});
 </script>
 <script data-goatcounter="https://kafkaesque.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-
+<script>
+(function(){
+  // Where each pitcher is now: official moves from MLB's transaction feed (signings, trades, waiver claims),
+  // then reported deals that aren't official yet, then "Free agent" for unsigned free agents.
+  var NOW={};window.kbTeamNow=function(id){return NOW[id]||null};
+  function md(s){var m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],p=(s||"").split("-");return p.length===3?m[+p[1]-1]+" "+(+p[2]):s}
+  fetch("fa_transactions.json?v="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var T=(j.transactions||[]).slice().sort(function(a,b){return (a.effectiveDate||a.date||"").localeCompare(b.effectiveDate||b.date||"")}),last={};
+    T.forEach(function(t){var id=t.person&&String(t.person.id),ty=t.typeDesc||"",to=t.toTeam&&t.toTeam.name,dt=t.effectiveDate||t.date||"";if(!id)return;
+      if((ty==="Signed as Free Agent"||ty==="Trade"||ty==="Claimed Off Waivers"||ty==="Selected")&&to)last[id]={t:to,s:ty==="Trade"?"traded":ty==="Claimed Off Waivers"?"claimed":"signed",d:md(dt),raw:dt};
+      else if(ty==="Declared Free Agency"||ty==="Released")last[id]={t:"Free agent",s:"fa",d:md(dt),raw:dt}});
+    Object.keys(j.agreed||{}).forEach(function(id){var a=j.agreed[id],l=last[id];if(!a||!a.t)return;if(!l||l.s==="fa"||(l.raw||"")<(a.d||""))last[id]={t:a.t,s:l&&l.t===a.t&&l.s!=="fa"?l.s:"reported",d:md(a.d),raw:a.d}});
+    NOW=last;if(window.kbRefreshTeam)window.kbRefreshTeam()}).catch(function(){});
+})();
+</script>
