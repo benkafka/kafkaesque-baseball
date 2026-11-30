@@ -2845,7 +2845,8 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   window.kbCardKit={C:C,DISP:DISP,BODY:BODY,DATA:DATA,img:img,fonts:fonts,wrap:wrap,rr:rr,sgn:sgn,BUG:KB_BUG};
 
   var PCOL2={FF:"#d8343f",SI:"#f08a24",FC:"#8c5a3c",SL:"#e8c21a",ST:"#c79a00",SV:"#8e5bd6",CU:"#2bb3d9",KC:"#2f5fb8",CS:"#5aa6e0",CH:"#2fa84f",FS:"#159c8f",FO:"#0f7d73",SC:"#7aa83a",KN:"#9aa3ad",EP:"#c7a2e0",FA:"#d8343f"};
-  function pc(p){return p==null?"#9aa5b5":p>=70?"#1f8a6b":p<=30?"#d9622b":"#7d8899"}
+  function pc(p){return p==null?"#9aa5b5":pcg(p,1)}
+  function pcg(p,a){var L=[224,122,85],M=[169,177,189],H=[31,138,107],t=p/100,c=t<.5?L.map(function(v,i){return Math.round(v+(M[i]-v)*t*2)}):M.map(function(v,i){return Math.round(v+(H[i]-v)*(t-.5)*2)});return "rgba("+c.join(",")+","+a+")"}
   function ordn(n){var s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
   function draw(id,photo,logo){
     var d=K.P[id], B=K.BIO[id]||{}, A=K.ARM[id], N=K.NAMES, cyr=K.yr?K.yr():2026;
@@ -2893,18 +2894,17 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
       var lx=MX+30+(i%2)*((MW-60)/2),ly=ly0+Math.floor(i/2)*24;
       x.fillStyle=PCOL2[p.t]||"#8c97a8";x.beginPath();x.arc(lx+6,ly-4,6,0,Math.PI*2);x.fill();x.fillStyle=C.fg;x.font='600 13px '+BODY;x.fillText(lab,lx+18,ly);x.fillStyle=C.muted;x.font='400 12px '+DATA;x.fillText(sub,lx+18+w1,ly)});
     // ---------- percentiles ----------
-    var PX=MX+MW+16,PW=W-20-PX;panel(PX,top,PW,MID,"Percentiles",PC?"Ranked among "+PC.n+" pitchers with 500+ pitches · hollow dot = last season":"");
+    var PX=MX+MW+16,PW=W-20-PX;panel(PX,top,PW,MID,"Percentiles",PC?"Ranked among "+PC.n+" pitchers with 500+ pitches · thin line = last season":"");
     if(PC){var cw=(PW-40-2*16)/3;
       PC.g.forEach(function(g,i){var X=PX+20+i*(cw+16),Y=top+52;
         x.fillStyle=C.fg;x.font='italic 700 22px '+DISP;x.fillText(g.t.toUpperCase(),X,Y+18);if(g.avg!=null){x.textAlign="right";x.fillStyle=pc(g.avg);x.font='700 13px '+DATA;x.fillText(ordn(g.avg)+" avg",X+cw,Y+16);x.textAlign="left"}
         g.rows.forEach(function(r,j){var y=Y+36+j*60;x.strokeStyle=C.line;x.lineWidth=1;x.beginPath();x.moveTo(X,y);x.lineTo(X+cw,y);x.stroke();
           x.fillStyle=C.fg;x.font='600 14px '+BODY;x.fillText(r[0],X,y+20);var lw2=x.measureText(r[0]).width;x.fillStyle=C.muted;x.font='400 12px '+DATA;x.fillText(r[1],X+lw2+8,y+20);
           if(r[4]!=null){x.textAlign="right";x.fillStyle=r[4]>=5?"#1f8a6b":r[4]<=-5?"#d9622b":C.muted;x.font='600 12px '+DATA;x.fillText((r[4]>0?"↑ ":r[4]<0?"↓ ":"→ ")+Math.abs(r[4]),X+cw,y+20);x.textAlign="left"}
-          var by=y+40,bw=cw-14,bx=X+2;x.fillStyle="#eceff4";rr(x,bx,by-4,bw,8,4);x.fill();
-          if(r[2]!=null){x.fillStyle=pc(r[2]);rr(x,bx,by-4,Math.max(8,bw*r[2]/100),8,4);x.fill()}
-          x.fillStyle="#b7c0cc";x.fillRect(bx+bw/2-1,by-9,2,18);
-          if(r[3]!=null){x.strokeStyle=C.fg;x.lineWidth=2;x.fillStyle="#fff";x.beginPath();x.arc(bx+bw*r[3]/100,by,4.5,0,Math.PI*2);x.fill();x.stroke()}
-          if(r[2]!=null){var dx=bx+bw*r[2]/100;x.fillStyle="#fff";x.beginPath();x.arc(dx,by,15,0,Math.PI*2);x.fill();x.fillStyle=pc(r[2]);x.beginPath();x.arc(dx,by,13,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.font='700 12px '+DATA;x.textAlign="center";x.fillText(String(r[2]),dx,by+4);x.textAlign="left"}
+          var by=y+40,bw=cw-18,bx=X+2,pw=r[2]!=null?bw*r[2]/100:0;x.fillStyle="#dfe3ea";rr(x,bx+pw,by-3,bw-pw,6,3);x.fill();
+          if(r[2]!=null){x.fillStyle=pcg(r[2],.5);rr(x,bx,by-11,Math.max(10,pw),22,5);x.fill()}
+          if(r[3]!=null){x.fillStyle="rgba(18,26,36,.5)";rr(x,bx+bw*r[3]/100-1.5,by-13,3,26,1.5);x.fill()}
+          if(r[2]!=null){var dx=bx+pw;x.fillStyle="#fff";x.beginPath();x.arc(dx,by,17,0,Math.PI*2);x.fill();x.fillStyle=pc(r[2]);x.beginPath();x.arc(dx,by,15,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.font='700 13px '+DATA;x.textAlign="center";x.fillText(String(r[2]),dx,by+4.5);x.textAlign="left"}
         })});
       if(PC.read){x.fillStyle=C.fg;x.font='400 15px '+BODY;wrap(x,PC.read.replace(/<[^>]+>/g,""),PX+20,top+MID-44,PW-40,21,2)}
     } else {x.fillStyle=C.muted;x.font='400 15px '+BODY;x.fillText("Open his page to load percentiles.",PX+20,top+70)}
