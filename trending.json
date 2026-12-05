@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-04T08:00Z",
+ "updated": "2026-12-05T20:00Z",
  "days": 7,
  "top": [
+  {
+   "id": "669947",
+   "n": "Jesse Scholtens",
+   "views": 4
+  },
   {
    "id": "669373",
    "n": "Tarik Skubal",
@@ -15,11 +20,6 @@
   {
    "id": "679358",
    "n": "Eric Orze",
-   "views": 2
-  },
-  {
-   "id": "656288",
-   "n": "Griffin Canning",
    "views": 2
   }
  ]
