@@ -1,0 +1,264 @@
+{
+ "list": "Kafkaesque Baseball 2027 Watch List",
+ "locked": "2026-12-06",
+ "note": "Frozen before the 2027 season. Graded after the 2027 season on the rules below, with no changes to the picks.",
+ "rules": {
+  "above_average": "2027 run value better than 0 runs per 100 pitches vs league",
+  "breakout": "2027 worth 10+ runs above average and at least 8 runs better than 2026",
+  "comparison": "the rest of the eligible pool: 2026 pitchers 29 or younger, 600+ pitches, +0.3 runs per 100 or worse, no strong season since 2021",
+  "incomplete": "pitchers who don't pitch enough in 2027 to grade are listed as incomplete, not dropped"
+ },
+ "starters": [
+  {
+   "id": "801403",
+   "n": "Chase Dollander",
+   "tm": "Colorado Rockies",
+   "age": 24,
+   "rv": 0.01,
+   "pj": 0.53,
+   "why": [
+    "K-Stuff+ 109",
+    "Whiff+ 121",
+    "fastball up 0.9 mph from 2025"
+   ]
+  },
+  {
+   "id": "808963",
+   "n": "Roki Sasaki",
+   "tm": "Los Angeles Dodgers",
+   "age": 24,
+   "rv": -0.41,
+   "pj": 0.32,
+   "why": [
+    "fastball up 1.8 mph from 2025",
+    "K-Stuff+ 109",
+    "pitch mix fix worth about +3.1 runs"
+   ]
+  },
+  {
+   "id": "669372",
+   "n": "J.T. Ginn",
+   "tm": "Athletics",
+   "age": 27,
+   "rv": 0.28,
+   "pj": 0.25,
+   "why": [
+    "Whiff+ 129",
+    "pitch mix fix worth about +2.4 runs"
+   ]
+  },
+  {
+   "id": "678394",
+   "n": "Brayan Bello",
+   "tm": "Boston Red Sox",
+   "age": 27,
+   "rv": 0.14,
+   "pj": 0.18,
+   "why": [
+    "Whiff+ 110",
+    "pitch mix fix worth about +3.6 runs"
+   ]
+  },
+  {
+   "id": "695549",
+   "n": "Jackson Jobe",
+   "tm": "Detroit Tigers",
+   "age": 23,
+   "rv": 0.16,
+   "pj": 0.16,
+   "why": [
+    "fastball up 1.1 mph from 2025",
+    "underused curveball to lefties (11% usage, +2.8 runs/100)",
+    "pitch mix fix worth about +1.0 runs"
+   ]
+  },
+  {
+   "id": "687064",
+   "n": "Brandon Young",
+   "tm": "Baltimore Orioles",
+   "age": 27,
+   "rv": -0.09,
+   "pj": 0.15,
+   "why": [
+    "Location+ 106",
+    "pitch mix fix worth about +2.2 runs"
+   ]
+  },
+  {
+   "id": "687473",
+   "n": "Ryan Gusto",
+   "tm": "Miami Marlins",
+   "age": 27,
+   "rv": -0.32,
+   "pj": 0.12,
+   "why": [
+    "Location+ 106",
+    "underused cutter to lefties (16% usage, +3.5 runs/100)",
+    "pitch mix fix worth about +1.5 runs"
+   ]
+  },
+  {
+   "id": "693855",
+   "n": "Ian Seymour",
+   "tm": "Tampa Bay Rays",
+   "age": 27,
+   "rv": 0.26,
+   "pj": 0.12,
+   "why": [
+    "Location+ 106",
+    "underused changeup to lefties (22% usage, +1.9 runs/100)",
+    "pitch mix fix worth about +1.1 runs"
+   ]
+  },
+  {
+   "id": "690986",
+   "n": "Kyle Harrison",
+   "tm": "Milwaukee Brewers",
+   "age": 24,
+   "rv": -0.42,
+   "pj": 0.1,
+   "why": [
+    "Whiff+ 121",
+    "Location+ 105",
+    "pitch mix fix worth about +2.6 runs"
+   ]
+  },
+  {
+   "id": "701542",
+   "n": "Will Warren",
+   "tm": "New York Yankees",
+   "age": 27,
+   "rv": -0.56,
+   "pj": 0.1,
+   "why": [
+    "Location+ 104",
+    "pitch mix fix worth about +1.6 runs"
+   ]
+  }
+ ],
+ "relievers": [
+  {
+   "id": "682825",
+   "n": "Luis Mey",
+   "tm": "Cincinnati Reds",
+   "age": 25,
+   "rv": -0.47,
+   "pj": 0.56,
+   "why": [
+    "Whiff+ 173",
+    "K-Stuff+ 107"
+   ]
+  },
+  {
+   "id": "672782",
+   "n": "Yoendrys Gómez",
+   "tm": "Minnesota Twins",
+   "age": 26,
+   "rv": -0.07,
+   "pj": 0.47,
+   "why": [
+    "fastball up 2.1 mph from 2025",
+    "K-Stuff+ 105",
+    "Whiff+ 117",
+    "underused sweeper to lefties (19% usage, +2.2 runs/100)",
+    "pitch mix fix worth about +2.1 runs"
+   ]
+  },
+  {
+   "id": "696147",
+   "n": "Sam Bachman",
+   "tm": "Los Angeles Angels",
+   "age": 26,
+   "rv": 0.12,
+   "pj": 0.4,
+   "why": [
+    "Whiff+ 133",
+    "fastball up 1.4 mph from 2025",
+    "K-Stuff+ 105"
+   ]
+  },
+  {
+   "id": "820862",
+   "n": "José Fermin",
+   "tm": "Los Angeles Angels",
+   "age": 24,
+   "rv": 0.18,
+   "pj": 0.39,
+   "why": [
+    "K-Stuff+ 109"
+   ]
+  },
+  {
+   "id": "665622",
+   "n": "Luis Medina",
+   "tm": "Athletics",
+   "age": 27,
+   "rv": 0.28,
+   "pj": 0.36,
+   "why": [
+    "Whiff+ 122",
+    "underused curveball to lefties (21% usage, +1.6 runs/100)",
+    "pitch mix fix worth about +1.7 runs"
+   ]
+  },
+  {
+   "id": "681217",
+   "n": "Chase Silseth",
+   "tm": "Texas Rangers",
+   "age": 26,
+   "rv": -0.14,
+   "pj": 0.33,
+   "why": [
+    "Whiff+ 136"
+   ]
+  },
+  {
+   "id": "702021",
+   "n": "Will Dion",
+   "tm": "Washington Nationals",
+   "age": 26,
+   "rv": 0.09,
+   "pj": 0.33,
+   "why": [
+    "Location+ 108"
+   ]
+  },
+  {
+   "id": "674444",
+   "n": "Steven Cruz",
+   "tm": "Kansas City Royals",
+   "age": 27,
+   "rv": -0.16,
+   "pj": 0.33,
+   "why": [
+    "Whiff+ 130",
+    "pitch mix fix worth about +1.4 runs"
+   ]
+  },
+  {
+   "id": "665660",
+   "n": "Elvis Alvarado",
+   "tm": "Athletics",
+   "age": 27,
+   "rv": -0.26,
+   "pj": 0.3,
+   "why": [
+    "Whiff+ 136",
+    "pitch mix fix worth about +1.6 runs"
+   ]
+  },
+  {
+   "id": "663687",
+   "n": "Hogan Harris",
+   "tm": "Athletics",
+   "age": 29,
+   "rv": 0.1,
+   "pj": 0.28,
+   "why": [
+    "fastball up 1.8 mph from 2025",
+    "K-Stuff+ 105",
+    "weak contact allowed (xwOBAcon -.026 vs lg)"
+   ]
+  }
+ ]
+}

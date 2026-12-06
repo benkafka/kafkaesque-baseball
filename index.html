@@ -677,7 +677,7 @@ table.cnt-t{min-width:480px}
 .pd-k2{font-family:var(--f-data);font-weight:600;font-size:12px;letter-spacing:.08em}.pd-k2.acc{color:#e39a2c}
 .pd-cta{align-self:flex-start;margin-top:auto;font:600 15px var(--f-body);padding:12px 18px;border-radius:10px;border:0;background:#e39a2c;color:#121a24;cursor:pointer}
 .pd-cta:hover{background:#f0ad48}
-.pd-cheat-h{margin-bottom:12px}.pd-cw{display:block;margin-top:6px;font-size:13px;opacity:.9}.pd-cw strong{font:inherit;font-weight:700}.pd-ws{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.pd-cheat-h{margin-bottom:12px}.bo-lock{margin:14px 0 6px;padding:14px 18px;border-left:4px solid var(--accent);font-size:14px;line-height:1.55}.pd-cw{display:block;margin-top:6px;font-size:13px;opacity:.9}.pd-cw strong{font:inherit;font-weight:700}.pd-ws{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 .pd-cheat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .pd-slot{font:inherit;text-align:left;color:var(--fg);display:flex;flex-direction:column;gap:8px;padding:20px;cursor:pointer;border:1px solid var(--line)}
 .pd-slot:hover{border-color:var(--accent)}
@@ -1213,7 +1213,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
         <li><b>Living Ahead predicts walks, not strikeouts.</b> A pitcher's count-control score carries over year to year and predicts next year's walk rate, but adds nothing for strikeouts or FIP. <a href="#ahead">Living Ahead</a></li>
         <li><b>Pitch Design: run value is noisy, whiffs hold up.</b> Only 5 of 41 shape-and-slot groups are clear on run value, but 12 are clear on whiffs, which repeat year to year far better (r = .67 vs .27). The tool now shows both, labeled clear, leans or no clear edge. <a href="#shapes">Pitch Design</a></li>
       <li><b>Rare pitches miss more bats.</b> At the same K-Stuff+, a rare pitch got about 9 more points of Whiff+, and a pitch that was rare in 2025 still got about 8 more in 2026. Once you know last year's actual whiffs, the edge mostly goes away. <a href="#unique">Rare Pitches</a></li>
-        <li><b>The Watch List beats the base rate, modestly.</b> 28 of 40 past reliever picks were above average the next year, vs 50% of similar relievers. Starters: 22 of 40, vs 38%.</li>
+        <li><b>The Watch List beats the pitchers it passed over.</b> 70% of past reliever picks were above average the next year vs 40% of the eligible relievers not picked, in all four seasons. Starters: 55% vs 34%. The 2027 list is locked for a live test.</li>
       </ul>
     </div>
 
@@ -1260,14 +1260,19 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
 
     <div class="panel vd-sec">
       <h3>3. Does the Watch List find breakouts?</h3>
-      <p>The test: build the list the same way for 4 past seasons, 10 starters and 10 relievers each year, and check how each pick did the following season.</p>
+      <p>The test: for each season from 2022 to 2025, build the model using only earlier seasons, pick the top 10 starters and top 10 relievers from the eligible pool, and check the next season. The comparison is <b>the eligible pitchers it didn't pick</b>: same age limit, same workload, same "average or worse" results.</p>
       <div class="vd-wrap"><table class="vd-t">
-        <thead><tr><th></th><th>Picks</th><th>Above average next year</th><th>Similar pitchers</th><th>Full breakouts</th><th>Base rate</th></tr></thead>
+        <thead><tr><th></th><th>Picks above average next year</th><th>Likely range</th><th>Eligible, not picked</th><th>Full breakouts: picks</th><th>Not picked</th></tr></thead>
         <tbody>
-          <tr><td>Relievers</td><td>40</td><td class="vd-up">28 (70%)</td><td>50%</td><td>9 (23%)</td><td>15%</td></tr>
-          <tr><td>Starters</td><td>40</td><td class="vd-up">22 (55%)</td><td>38%</td><td>6 (15%)</td><td>11%</td></tr>
+          <tr><td>Relievers</td><td class="vd-up">28 of 40 (70%)</td><td>57% to 80%</td><td>33 of 82 (40%)</td><td class="vd-up">9 of 40 (23%)</td><td>9 of 82 (11%)</td></tr>
+          <tr><td>Starters</td><td class="vd-up">22 of 40 (55%)</td><td>42% to 67%</td><td>74 of 216 (34%)</td><td>6 of 40 (15%)</td><td>22 of 216 (10%)</td></tr>
         </tbody>
       </table></div>
+      <p class="fine">Likely range = 90% interval. Breakout = 10+ runs above average and at least 8 runs better than the year before.</p>
+      <p><b>What it means:</b> the reliever picks clearly beat the pitchers they were picked over: 70% vs 40%, in every one of the four seasons. The chance of that gap by luck is about 1 in 500. Starters beat theirs too, 55% vs 34% (about 1 in 90 by luck), in three of four seasons. Full breakouts happen about twice as often among reliever picks, but with so few breakouts that edge could still be luck. Most picks don't fully break out.</p>
+      <p><b>The real test is next year.</b> The 2027 list is <a href="#breakouts">locked</a> and saved on GitHub with its grading rules, so it can't be adjusted after the fact.</p>
+      <p class="fine">Limits: 40 picks per group. The model's weights were refit each season on earlier seasons only, but the list rules (600+ pitches, top 10, which stats go in) were chosen knowing how all four seasons went, so the backtest is a bit kinder than a true live test.</p>
+    </div>
       <p>Better than picking at random, but most picks don't fully break out. Forty picks per group is a small sample, so these rates could move a lot with another season. <b>The 2027 list</b> will be graded here after the 2027 season, hits and misses.</p>
     </div>
 
@@ -1452,7 +1457,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   <section id="changelog" class="page">
     <div class="sec-head"><h2>Changelog</h2><p>What changed, and when</p></div>
     <div class="panel cl">
-      <div class="cl-e"><b>Dec 6, 2026</b><ul><li><a href="#shapes">Pitch Design</a> tightened: shapes come from movement, every fit is labeled clear, leans or no clear edge, and the slot cheat sheet only shows fits that held up in both 2025 and 2026. Added whiffs: which shapes miss bats from each slot, which repeat year to year much better than run value. New test on <a href="#validate">Does It Work?</a></li></ul></div>
+      <div class="cl-e"><b>Dec 6, 2026</b><ul><li><a href="#breakouts">2027 Watch List</a> locked and saved on GitHub with its grading rules. The backtest now compares picks with the eligible pitchers the model didn't pick, with ranges.</li><li><a href="#shapes">Pitch Design</a> tightened: shapes come from movement, every fit is labeled clear, leans or no clear edge, and the slot cheat sheet only shows fits that held up in both 2025 and 2026. Added whiffs: which shapes miss bats from each slot, which repeat year to year much better than run value. New test on <a href="#validate">Does It Work?</a></li></ul></div>
       <div class="cl-e"><b>Dec 4, 2026</b><ul><li>Unique or Dominant is now <a href="#unique">Rare Pitches</a>. A pitch is rare when fewer than 5% of similar pitches from a similar arm angle move within 2 inches of it, checked against its pitch type and its whole pitch family at a similar speed. New map, labels for the rarest pitches, and a test that controls for K-Stuff+ and checks the next season.</li><li>New front page with a cover graphic for each project.</li></ul></div>
       <div class="cl-e"><b>Dec 3, 2026</b><ul><li>Homepage now leads with who I am and a featured study, <a href="#cases">Living Ahead</a>. Added LinkedIn links.</li></ul></div>
       <div class="cl-e"><b>Nov 30, 2026</b><ul><li>New <a href="#unique">Unique or Dominant</a> tool: every pitch scored on how unusual its movement is for the pitcher's arm slot vs how dominant its stuff is, with the test on <a href="#validate">Does It Work?</a>.</li><li>New case study, <a href="#cases">Living Ahead</a>, and a <a href="#ahead">Living Ahead tool</a> under More Tools: strike one, the race to two strikes and chases when ahead for every pitcher and team, plus first-pitch damage. Tested on the <a href="#validate">Does It Work?</a> page.</li><li>Savant-style percentiles, a leaderboard for every percentile stat, and report cards that show a pitcher's current team.</li></ul></div>
@@ -1616,6 +1621,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     <div class="panel">
       <p class="bo-lede">Breakouts usually show up in the stuff before they show up in the results. This list looks at 2026 pitchers who are 29 or younger, threw 600+ pitches, were average or worse (+0.3 runs per 100 pitches or less) and have never had a strong season since 2021, then ranks starters and relievers separately by projected 2027 run value. It's a watch list, not a promise: most of these pitchers won't break out.</p>
       <p class="bo-lede"><a href="https://bkafka.substack.com/p/2027-breakout-picks-ginn-and-gomez" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Read my breakdown of two picks, J.T. Ginn and Yoendrys Gómez, and the changes that would unlock them →</a></p>
+      <div class="panel bo-lock"><p style="margin:0"><b>Locked December 6, 2026.</b> This list is frozen and saved as a dated file on GitHub (<a href="watchlist_2027.json">watchlist_2027.json</a>), so it can't be changed after the fact. After the 2027 season it gets graded on rules set now: <b>above average</b> = better than 0 runs per 100 pitches vs league in 2027; <b>breakout</b> = 10+ runs above average and at least 8 runs better than 2026. Picks are compared with the rest of the eligible pool, not with 50%. Pitchers who don't pitch enough to grade are listed as incomplete, not dropped.</p></div>
       <div class="seg bo-tabs" role="group" aria-label="Role">
         <button type="button" data-r="sp" aria-pressed="true">Starters</button>
         <button type="button" data-r="rp" aria-pressed="false">Relievers</button>
@@ -3317,7 +3323,8 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
   var list=document.getElementById("bo-list"), tb=document.getElementById("bo-test"), pb=document.getElementById("bo-past"), R="sp";
   function draw(){
     var G=D[R]||{}, who=R==="sp"?"starters":"relievers";
-    tb.innerHTML='<div class="bo-big"><b>'+G.above+' of '+G.n+'</b><span>past picks were above average the next year (vs '+G.pool_above+'% of similar '+who+')</span></div><div class="bo-big"><b>'+G.hits+' of '+G.n+'</b><span>broke out (vs about '+Math.round(G.base)+'% of similar '+who+')</span></div><p class="fine">Breakouts by list, 2023 to 2026: '+(G.bt||[]).map(function(b){return b.hit}).join(", ")+' of 10.'+(R==="sp"?' The starter list has found pitchers who end up above average more often than chance, but it hasn\u2019t predicted true breakouts reliably: none in the last two tests.':' The reliever list has beaten chance on both measures.')+'</p>';
+    var NP={sp:[74,216,22],rp:[33,82,9]}[R];
+    tb.innerHTML='<div class="bo-big"><b>'+G.above+' of '+G.n+'</b><span>past picks were above average the next year (vs '+Math.round(100*NP[0]/NP[1])+'% of eligible '+who+' it didn\u2019t pick)</span></div><div class="bo-big"><b>'+G.hits+' of '+G.n+'</b><span>broke out (vs '+Math.round(100*NP[2]/NP[1])+'% of eligible '+who+' it didn\u2019t pick)</span></div><p class="fine">Breakouts by list, 2023 to 2026: '+(G.bt||[]).map(function(b){return b.hit}).join(", ")+' of 10.'+(R==="sp"?' The starter list finds pitchers who end up above average more often than the ones it passes over, but it hasn\u2019t predicted true breakouts reliably: none in the last two tests.':' The reliever list beat the pitchers it passed over in all four seasons.')+'</p>';
     list.innerHTML=(G.list||[]).map(function(x){
       var why=x.why.map(function(w){return '<span>'+esc(w)+'</span>'});
       return '<li><img src="'+HS(x.id)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><a class="bo-nm" href="#p'+x.id+'">'+esc(x.n)+'</a><div class="bo-sub">'+esc(x.tm||"")+(x.tm?' \u00b7 ':'')+(x.r==="SP"?"Starter":"Reliever")+' \u00b7 Age '+x.age+' \u00b7 '+x.np.toLocaleString()+' pitches in 2026</div><div class="bo-why">'+why.join("")+'</div></div>'+
