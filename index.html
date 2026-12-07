@@ -1147,6 +1147,7 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
       <a class="panel hcard mt" href="#minors"><div class="meta">Farm Systems<span class="mt-tier t-tested">Tested · fixed</span></div><h3>Pitching prospects by org</h3><div class="hc-viz"><svg viewBox="0 0 240 96" aria-hidden="true"><rect class="v-base" x="20" y="62" width="32" height="18" rx="3"/><rect class="v-base" x="64" y="50" width="32" height="30" rx="3"/><rect class="v-base" x="108" y="38" width="32" height="42" rx="3"/><rect class="v-base" x="152" y="26" width="32" height="54" rx="3"/><rect class="v-acc" x="196" y="12" width="32" height="68" rx="3"/><text class="v-lab" x="36" y="93" text-anchor="middle">A</text><text class="v-lab" x="80" y="93" text-anchor="middle">A+</text><text class="v-lab" x="124" y="93" text-anchor="middle">AA</text><text class="v-lab" x="168" y="93" text-anchor="middle">AAA</text><text class="v-lab v-lab-a" x="212" y="93" text-anchor="middle">MLB</text></svg></div><span class="hc-word">Prospects</span><span class="art-go">Open farm systems →</span></a>
       <a class="panel hcard mt" href="#hiddenarms"><div class="meta">Hidden Arms<span class="mt-tier t-tested">Tested</span></div><h3>Triple-A stuff the results hide</h3><div class="hc-viz"><div class="mt-chips"><span>K-Stuff+ 105</span><span>Results −0.4</span><span>Not in majors</span></div></div><span class="hc-word">Targets</span><span class="art-go">Open hidden arms →</span></a>
       <a class="panel hcard mt" href="#orgeffects"><div class="meta">Org Effects<span class="mt-tier t-tested">Tested · not detectable</span></div><h3>Who improves the pitchers they acquire</h3><div class="hc-viz"><div class="mt-chips"><span>630 pitchers</span><span>30 orgs</span><span>Mostly noise</span></div></div><span class="hc-word">Research</span><span class="art-go">Open org effects →</span></a>
+      <a class="panel hcard mt" href="#waivers"><div class="meta">Waiver Wire<span class="mt-tier t-untested">Live · not yet graded</span></div><h3>Who just hit the wire, graded on stuff</h3><div class="hc-viz"><div class="mt-chips"><span>Designated</span><span>Released</span><span>K-Stuff+</span></div></div><span class="hc-word">Targets</span><span class="art-go">Open waiver wire →</span></a>
       <a class="panel hcard mt" href="#glossary"><div class="meta">Glossary<span class="mt-tier t-desc">Reference</span></div><h3>What every number means</h3><div class="hc-viz"><div class="mt-chips"><span>K-Stuff+</span><span>Whiff+</span><span>IVB</span><span>FIP</span><span>K-BB%</span><span>Run value</span></div></div><span class="hc-word">Definitions</span><span class="art-go">Read the glossary →</span></a>
     </div>
   </section>
@@ -1397,6 +1398,13 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     </div>
 
     <div class="panel vd-sec">
+      <h3>13. Does a stuff grade find pitchers worth claiming off waivers?</h3>
+      <p><b>What is tested.</b> The grade comes from tests already on this page: Triple-A stuff predicted major league results (test 11), and the minor league grades were checked in test 9. The <a href="#waivers">Waiver Wire</a> applies that grade to pitchers whose latest move is a designation, outright or release.</p>
+      <p><b>What is not tested.</b> I have not checked the waiver pool itself, because the transaction feed only starts in October 2026 and pitchers who were let go have no results yet. So the page is marked not yet graded. Pitchers who were let go are also a selected group, often hurt or out of options, which a stuff grade cannot see.</p>
+      <p class="fine">Locked December 6, 2026: the 36 graded pitchers (4 Look, 12 Maybe, 20 Pass) are saved in <a href="https://github.com/benkafka/kafkaesque-baseball/blob/main/waivers_2027.json">waivers_2027.json</a> and will be graded on 2027 results. With only 4 Look pitchers, the headline will be how well the grade tracks results across all 36, not the Look group alone.</p>
+    </div>
+
+    <div class="panel vd-sec">
       <h3>How to use the site, given all that</h3>
       <ul class="vd-list">
         <li>Use K-Stuff+ and Whiff+ <b>with</b> a pitcher's results, not instead of them.</li>
@@ -1611,10 +1619,71 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
     document.getElementById("oe-head").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;if(sk===k)sd=-sd;else{sk=k;sd=(k==="o")?1:-1}head();draw()});
   })();
   </script>
+  <section id="waivers" class="page">
+    <div class="sec-head"><h2>Waiver Wire</h2><p>Pitchers just designated, outrighted or released, graded on stuff · live</p></div>
+    <div class="panel la-intro">
+      <p>When a club clears a roster spot, the pitcher it lets go is often judged on a bad ERA. This page lists pitchers whose <b>latest move is a designation for assignment, an outright or a release</b>, and grades each one on stuff. A pitcher who signs or is claimed drops off the list on the next update, which runs every three hours. <a href="#validate">How far to trust the grade</a></p>
+      <p><b>The grade:</b> K-Stuff+ (100 = major league average). Pitchers with 200+ tracked major league pitches are graded on those. Others use Triple-A pitch tracking (300+ pitches) plus 2 points, because Triple-A scores run about 2 below the same pitchers in the majors. <b>Look</b> means 103 or better, <b>Maybe</b> is 98 to 102.9, and <b>Pass</b> is below 98.</p>
+    </div>
+    <div class="lbs-bar la-bar">
+      <div class="seg" id="wv-mv" role="group" aria-label="Move"><button type="button" data-v="all" aria-pressed="true">All moves</button><button type="button" data-v="Designated for Assignment" aria-pressed="false">Designated</button><button type="button" data-v="Outrighted" aria-pressed="false">Outrighted</button><button type="button" data-v="Released" aria-pressed="false">Released</button></div>
+      <label class="lbs-f lbs-q"><span class="meta">Find a pitcher</span><input id="wv-q" type="search" placeholder="Name or team" autocomplete="off"></label>
+    </div>
+    <p class="fine" id="wv-count">Loading transactions…</p>
+    <div class="panel lb-panel"><div class="rc-wrap"><table class="rc lbs"><thead><tr id="wv-head"></tr></thead><tbody id="wv-body"></tbody></table></div></div>
+    <p class="fine">Data: MLB Stats API transactions and Statcast pitch tracking. A pitcher outrighted has already cleared waivers and may stay in the organization or elect free agency. A stuff grade cannot see health, options, contract status or whether a claim fits a 40-man roster. Click a column to sort.</p>
+  </section>
+  <script>
+  (function(){
+    var COLS=[["n","Pitcher"],["tm","Team"],["mv","Move"],["dt","Date"],["st","K-Stuff+"],["src","Based on"],["v","Verdict"]];
+    var rows=null,loading=false,mv="all",q="",sk="st",sd=-1;
+    function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+    function fold(t){return (t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+    function head(){var h="";COLS.forEach(function(c){h+='<th scope="col" aria-sort="'+(sk===c[0]?(sd<0?"descending":"ascending"):"none")+'"><button type="button" class="sl-sort" data-k="'+c[0]+'">'+c[1]+'<i></i></button></th>'});document.getElementById("wv-head").innerHTML=h}
+    function draw(){
+      if(!rows)return;var list=rows.filter(function(x){return (mv==="all"||x.t===mv)&&(!q||fold(x.n+" "+x.tm).indexOf(fold(q))>-1)});
+      list.sort(function(a,b){var av=a[sk],bv=b[sk];if(av==null)return 1;if(bv==null)return -1;if(typeof av==="string")return (sd>0?1:-1)*av.localeCompare(bv);return sd<0?(bv>av?1:bv<av?-1:0):(av>bv?1:av<bv?-1:0)});
+      var g=rows.filter(function(x){return x.st!=null}).length;
+      document.getElementById("wv-count").textContent=list.length+" of "+rows.length+" pitchers shown · "+g+" have enough tracking to grade.";
+      var h="";list.forEach(function(x){
+        var nm=x.mlb?'<a href="#p'+x.id+'">'+esc(x.n)+'</a>':esc(x.n);
+        h+='<tr><td><span class="ha-nm">'+nm+'</span></td><td>'+esc(x.tm)+'</td><td>'+esc(x.mvl)+'</td><td>'+x.dt+'</td><td>'+(x.st==null?'–':'<b>'+x.st.toFixed(1)+'</b>')+'</td><td>'+esc(x.src)+'</td><td><span class="ha-st '+(x.v==="Look"?'up':'no')+'">'+x.v+'</span></td></tr>'});
+      document.getElementById("wv-body").innerHTML=h||'<tr><td colspan="7" class="fine">No pitchers match.</td></tr>';
+    }
+    function parseBlock(id){var e=document.getElementById(id);try{return JSON.parse(e.textContent)}catch(_){return {}}}
+    function load(){
+      if(rows||loading)return;loading=true;
+      Promise.all([fetch("fa_transactions.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}),fetch("milb.json").then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){
+        var pd=parseBlock("pitcher-data"),mi=a[1].P||{},by={};
+        (a[0].transactions||[]).forEach(function(x){var i=x.person&&x.person.id;if(i)(by[i]=by[i]||[]).push(x)});
+        var out=[];
+        Object.keys(by).forEach(function(i){
+          var L=by[i].slice().sort(function(p,q2){return p.date<q2.date?-1:p.date>q2.date?1:0}),last=L[L.length-1];
+          if(["Designated for Assignment","Outrighted","Released"].indexOf(last.typeDesc)<0)return;
+          if(!/\b(RHP|LHP|P)\b/.test(last.description||""))return;
+          var nm=(last.description.match(/\b(?:RHP|LHP|P)\s+(.+?)(?:\s+(?:for assignment|outright|from|to|\.)|\.$)/)||[])[1]||"";
+          var st=null,src="Not enough tracking",m=pd[i],isml=false;
+          if(m&&m.r&&m.p>=200){var w=0,s=0;m.r.forEach(function(r){if(r[29]!=null&&r[2]>0){w+=r[2];s+=r[2]*r[29]}});if(w>0){st=s/w;src="Majors, "+m.p+" pitches";isml=true}}
+          if(st==null&&mi[i]&&mi[i].st!=null&&mi[i].p>=300){st=mi[i].st+2;src="Triple-A, "+mi[i].p+" pitches"}
+          if(!nm&&mi[i])nm=mi[i].n;if(!nm&&m)nm=m.n;
+          var tm=(last.fromTeam&&last.fromTeam.name)||(last.toTeam&&last.toTeam.name)||(last.description.split(/ (?:designated|sent|released)/)[0]);
+          var mvl=last.typeDesc==="Designated for Assignment"?"Designated":last.typeDesc;
+          out.push({id:i,n:nm||("Player "+i),tm:tm,t:last.typeDesc,mvl:mvl,mv:mvl,dt:last.date,st:st==null?null:Math.round(st*10)/10,src:src,mlb:isml,v:st==null?"No grade":(st>=103?"Look":st>=98?"Maybe":"Pass")})});
+        rows=out;draw();
+      }).catch(function(){document.getElementById("wv-count").textContent="Couldn’t load the transactions. Try again in a minute.";loading=false});
+    }
+    head();
+    document.getElementById("wv-head").addEventListener("click",function(e){var b=e.target.closest("button[data-k]");if(!b)return;var k=b.dataset.k;if(sk===k)sd=-sd;else{sk=k;sd=(k==="n"||k==="tm"||k==="mv"||k==="src"||k==="v")?1:-1}head();draw()});
+    document.getElementById("wv-mv").addEventListener("click",function(e){var b=e.target.closest("button[data-v]");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});mv=b.dataset.v;draw()});
+    document.getElementById("wv-q").addEventListener("input",function(){q=this.value;draw()});
+    window.kbWaivers=load;
+    if(location.hash==="#waivers")load();
+  })();
+  </script>
   <section id="changelog" class="page">
     <div class="sec-head"><h2>Changelog</h2><p>What changed, and when</p></div>
     <div class="panel cl">
-      <div class="cl-e"><b>Dec 6, 2026</b><ul><li>Org Effects now includes a pitch-level test: some orgs reliably move acquired pitchers off fastballs. A lead, not a verdict (test 12).</li><li>New <a href="#orgeffects">Org Effects</a>: do some organizations make the pitchers they acquire better? Mostly no, as far as the data can tell. The test is number 12 on <a href="#validate">Does It Work?</a></li><li>New <a href="#hiddenarms">Hidden Arms</a>: Triple-A pitchers whose stuff grades like a major leaguer while their results do not, with the test as number 11 on <a href="#validate">Does It Work?</a> The list is locked and saved on GitHub to be graded after the 2027 season.</li><li>Tested the four tools that had no backtest: <a href="#freeagency">Free Agency</a>, <a href="#parks">Ballparks</a>, <a href="#minors">Farm Systems</a> and <a href="#matchups">Matchups</a>. Free Agency salary estimates were low by about $3M and are now scaled up. Ballpark cells within noise are faded. Matchup colors and headlines now need two standard errors. Farm Systems says Triple-A arsenal grades run hot. Results are tests 7 to 10 on <a href="#validate">Does It Work?</a></li><li><a href="#breakouts">2027 Watch List</a> locked and saved on GitHub with its grading rules. The backtest now compares picks with the eligible pitchers the model didn't pick, with ranges.</li><li><a href="#shapes">Pitch Design</a> tightened: shapes come from movement, every fit is labeled clear, leans or no clear edge, and the slot cheat sheet only shows fits that held up in both 2025 and 2026. Added whiffs: which shapes miss bats from each slot, which repeat year to year much better than run value. New test on <a href="#validate">Does It Work?</a></li></ul></div>
+      <div class="cl-e"><b>Dec 6, 2026</b><ul><li>New <a href="#waivers">Waiver Wire</a>: pitchers just designated, outrighted or released, graded on stuff and updated every three hours (test 13 on <a href="#validate">Does It Work?</a>).</li><li>Org Effects now includes a pitch-level test: some orgs reliably move acquired pitchers off fastballs. A lead, not a verdict (test 12).</li><li>New <a href="#orgeffects">Org Effects</a>: do some organizations make the pitchers they acquire better? Mostly no, as far as the data can tell. The test is number 12 on <a href="#validate">Does It Work?</a></li><li>New <a href="#hiddenarms">Hidden Arms</a>: Triple-A pitchers whose stuff grades like a major leaguer while their results do not, with the test as number 11 on <a href="#validate">Does It Work?</a> The list is locked and saved on GitHub to be graded after the 2027 season.</li><li>Tested the four tools that had no backtest: <a href="#freeagency">Free Agency</a>, <a href="#parks">Ballparks</a>, <a href="#minors">Farm Systems</a> and <a href="#matchups">Matchups</a>. Free Agency salary estimates were low by about $3M and are now scaled up. Ballpark cells within noise are faded. Matchup colors and headlines now need two standard errors. Farm Systems says Triple-A arsenal grades run hot. Results are tests 7 to 10 on <a href="#validate">Does It Work?</a></li><li><a href="#breakouts">2027 Watch List</a> locked and saved on GitHub with its grading rules. The backtest now compares picks with the eligible pitchers the model didn't pick, with ranges.</li><li><a href="#shapes">Pitch Design</a> tightened: shapes come from movement, every fit is labeled clear, leans or no clear edge, and the slot cheat sheet only shows fits that held up in both 2025 and 2026. Added whiffs: which shapes miss bats from each slot, which repeat year to year much better than run value. New test on <a href="#validate">Does It Work?</a></li></ul></div>
       <div class="cl-e"><b>Dec 4, 2026</b><ul><li>Unique or Dominant is now <a href="#unique">Rare Pitches</a>. A pitch is rare when fewer than 5% of similar pitches from a similar arm angle move within 2 inches of it, checked against its pitch type and its whole pitch family at a similar speed. New map, labels for the rarest pitches, and a test that controls for K-Stuff+ and checks the next season.</li><li>New front page with a cover graphic for each project.</li></ul></div>
       <div class="cl-e"><b>Dec 3, 2026</b><ul><li>Homepage now leads with who I am and a featured study, <a href="#cases">Living Ahead</a>. Added LinkedIn links.</li></ul></div>
       <div class="cl-e"><b>Nov 30, 2026</b><ul><li>New <a href="#unique">Unique or Dominant</a> tool: every pitch scored on how unusual its movement is for the pitcher's arm slot vs how dominant its stuff is, with the test on <a href="#validate">Does It Work?</a>.</li><li>New case study, <a href="#cases">Living Ahead</a>, and a <a href="#ahead">Living Ahead tool</a> under More Tools: strike one, the race to two strikes and chases when ahead for every pitcher and team, plus first-pitch damage. Tested on the <a href="#validate">Does It Work?</a> page.</li><li>Savant-style percentiles, a leaderboard for every percentile stat, and report cards that show a pitcher's current team.</li></ul></div>
@@ -3150,15 +3219,16 @@ b.g-hi,b.g-up{color:var(--ok)} b.g-lo,b.g-dn{color:var(--hot)}
 </script>
 <script>
 (function(){
-  var PAGES=["home","writing","report","lab","breakouts","minors","teams","parks","leaders","shapes","slots","glossary","about","more","freeagency","matchups","validate","cases","changelog","ahead","unique","hiddenarms","orgeffects"];
-  var MOREPG={unique:1,ahead:1,minors:1,teams:1,parks:1,leaders:1,glossary:1,freeagency:1,matchups:1,hiddenarms:1,orgeffects:1};
-  var TITLES={unique:"Rare Pitches",hiddenarms:"Hidden Arms",orgeffects:"Org Effects",ahead:"Living Ahead",changelog:"Changelog",more:"More Tools",freeagency:"Free Agency Tracker",matchups:"Matchups",validate:"Does It Work?",cases:"Case Studies",home:"Kafkaesque Baseball",writing:"Writing",report:"Pitcher Search",lab:"Pitch Lab",breakouts:"2027 Watch List",minors:"Farm Systems",teams:"MLB Pitching Staffs",parks:"Ballparks",leaders:"Leaderboards",shapes:"Pitch Design",slots:"Arm Slot Changes · Pitch Design",glossary:"Glossary",about:"About"};
+  var PAGES=["home","writing","report","lab","breakouts","minors","teams","parks","leaders","shapes","slots","glossary","about","more","freeagency","matchups","validate","cases","changelog","ahead","unique","hiddenarms","orgeffects","waivers"];
+  var MOREPG={unique:1,ahead:1,minors:1,teams:1,parks:1,leaders:1,glossary:1,freeagency:1,matchups:1,hiddenarms:1,orgeffects:1,waivers:1};
+  var TITLES={unique:"Rare Pitches",hiddenarms:"Hidden Arms",waivers:"Waiver Wire",orgeffects:"Org Effects",ahead:"Living Ahead",changelog:"Changelog",more:"More Tools",freeagency:"Free Agency Tracker",matchups:"Matchups",validate:"Does It Work?",cases:"Case Studies",home:"Kafkaesque Baseball",writing:"Writing",report:"Pitcher Search",lab:"Pitch Lab",breakouts:"2027 Watch List",minors:"Farm Systems",teams:"MLB Pitching Staffs",parks:"Ballparks",leaders:"Leaderboards",shapes:"Pitch Design",slots:"Arm Slot Changes · Pitch Design",glossary:"Glossary",about:"About"};
   var raw=window.kbShowPitcher;
   function go(pg){
     PAGES.forEach(function(p){var el=document.getElementById(p);if(el)el.classList.toggle("on",p===pg)});
     document.querySelectorAll(".nav a").forEach(function(a){if(a.getAttribute("href")==="#"+(pg==="slots"?"shapes":MOREPG[pg]?"more":pg))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
     if(pg==="minors"&&window.kbMinors)window.kbMinors();
     if(pg==="hiddenarms"&&window.kbHiddenArms)window.kbHiddenArms();
+    if(pg==="waivers"&&window.kbWaivers)window.kbWaivers();
     if(pg==="matchups"){var mo=document.getElementById("mu-off"),mh=document.querySelector(".home-mu");if(mo&&mh)mo.hidden=!mh.hidden}
     document.title=pg==="home"?"Kafkaesque Baseball":TITLES[pg]+" · Kafkaesque Baseball";
     window.scrollTo(0,0);
