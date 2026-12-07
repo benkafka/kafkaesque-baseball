@@ -46,6 +46,7 @@ It prints the same table as the site: 324 pitchers, 2025 inputs vs. 2026 results
 | `build/` | Builds the per-pitcher pages and the trending list |
 | `.github/workflows/` | Scheduled jobs: free agency feed, pitcher pages, trending |
 | `milb.json`, `fa_*.json` | Minor league data and the free agency feed |
+| `watchlist_2027.json`, `hiddenarms_2027.json`, `waivers_2027.json` | Picks frozen on Dec 6, 2026, graded after the 2027 season on rules set in advance |
 
 **How it's built:** I designed the methods and the tests. Claude, an AI model, wrote most of the code.
 
