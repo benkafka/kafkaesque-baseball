@@ -1,7 +1,12 @@
 {
- "updated": "2026-12-16T21:00Z",
+ "updated": "2026-12-18T05:00Z",
  "days": 7,
  "top": [
+  {
+   "id": "656271",
+   "n": "Brock Burke",
+   "views": 2
+  },
   {
    "id": "621345",
    "n": "A.J. Minter",
@@ -15,11 +20,6 @@
   {
    "id": "676879",
    "n": "Aaron Ashby",
-   "views": 1
-  },
-  {
-   "id": "607481",
-   "n": "Aaron Bummer",
    "views": 1
   }
  ]
